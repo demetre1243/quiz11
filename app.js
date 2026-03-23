@@ -3,13 +3,17 @@ const app = express();
 
 const PORT = 3000;
 
-const books = [
-    { id: 1, title: "The Great Gatsby", author: "F. Scott Fitzgerald", price: 10 },
-    { id: 2, title: "1984", author: "George Orwell", price: 15 },
-    { id: 3, title: "To Kill a Mockingbird", author: "HarperLee", price: 12 },
-    { id: 4, title: "Moby Dick", author: "Herman Melville", price: 20 },
-    { id: 5, title: "Pride and Prejudice", author: "Jane Austen", price: 8 }
-];
+const books = [{id: 1, title: "The Great Gatsby", author: "F. Scott Fitzgerald", price: 10}, {
+    id: 2,
+    title: "1984",
+    author: "George Orwell",
+    price: 15
+}, {id: 3, title: "To Kill a Mockingbird", author: "HarperLee", price: 12}, {
+    id: 4,
+    title: "Moby Dick",
+    author: "Herman Melville",
+    price: 20
+}, {id: 5, title: "Pride and Prejudice", author: "Jane Austen", price: 8}];
 
 app.get('/', (req, res) => {
     res.send('მოგესალმებით წიგნების მაღაზიაში!');
@@ -26,8 +30,8 @@ app.get('/api/books/:id', (req, res) => {
     console.log(currentBookId);
     const foundBookObj = books.filter((book) => currentBookId === book.id)
     const bookId = books.find((book) => currentBookId === book.id)
-    if(!bookId){
-        res.status(404).send( "წიგნი ვერ მოიძებნა");
+    if (!bookId) {
+        res.status(404).send("წიგნი ვერ მოიძებნა");
     }
 
     res.json(foundBookObj)
